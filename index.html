@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2050 Net-Zero 發電組合模擬器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-labelledby="app-title">
+      <section class="hero-panel">
+        <div class="eyebrow">2026 → 2050 Simulation Lab</div>
+        <div class="title-row">
+          <div>
+            <h1 id="app-title">2050 Net-Zero 發電組合模擬器</h1>
+            <p>
+              拖曳調節槓改變發電比例，dashboard 會即時計算碳排趨勢與溫度變化 ΔT。
+            </p>
+          </div>
+          <div class="target-card" aria-label="2050 淨零進度">
+            <span>Net-zero gap</span>
+            <strong id="netZeroGap">--</strong>
+            <small>相對 2050 目標</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <aside class="control-panel" aria-label="發電比例調節槓">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">Power Mix</span>
+              <h2>調整 2050 發電比例</h2>
+            </div>
+            <button id="resetBtn" type="button">重設</button>
+          </div>
+
+          <div id="controls" class="controls"></div>
+
+          <div class="mix-total" aria-live="polite">
+            <span>目前總和</span>
+            <strong id="totalPercent">100%</strong>
+          </div>
+        </aside>
+
+        <section class="chart-panel" aria-label="溫度變化圖表">
+          <div class="panel-heading compact">
+            <div>
+              <span class="section-kicker">Dashboard</span>
+              <h2>2026–2050 溫度變化 ΔT</h2>
+            </div>
+            <div class="status-pill" id="scenarioLabel">--</div>
+          </div>
+
+          <div class="metrics" aria-label="模擬指標">
+            <article>
+              <span>2050 ΔT</span>
+              <strong id="temp2050">--</strong>
+            </article>
+            <article>
+              <span>2050 排放強度</span>
+              <strong id="carbon2050">--</strong>
+            </article>
+            <article>
+              <span>零碳比例</span>
+              <strong id="cleanShare">--</strong>
+            </article>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="tempChart" width="980" height="420" aria-label="2026 到 2050 溫度升高或下降折線圖"></canvas>
+          </div>
+
+          <div class="legend" id="legend"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
